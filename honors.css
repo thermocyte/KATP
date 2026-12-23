@@ -1,0 +1,54 @@
+.honor-carousel {
+  display: flex;
+  flex-direction: column;
+}
+.honor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding-top: .9rem;
+  border-top: 1px solid #f7eaf057;
+  margin-top: 1.1rem;
+  order: 1;
+}
+.honor-toolbar[hidden], .honor-toolbar [hidden], .honor-slide[hidden] {
+  display: none;
+}
+.honor-toolbar button {
+  border: 1px solid #f7eaf098;
+  color: inherit;
+  background: transparent;
+  border-radius: .35rem;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.honor-toolbar button:hover { background: #ffffff21; }
+.honor-toolbar button:focus-visible, .honor-slide a:focus-visible {
+  outline: 2px solid #ffcf9f;
+  outline-offset: 3px;
+}
+.honor-count {
+  color: #ffdec0;
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.honor-stage { display: grid; }
+.honor-slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  max-width: 56rem;
+  visibility: hidden;
+  opacity: 0;
+}
+.honor-slide:first-child:not([aria-hidden]), .honor-slide[data-active] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .honor-slide { transition: none !important; }
+}

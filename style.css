@@ -21,6 +21,10 @@ button, input, select { font: inherit; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid #9357b3; outline-offset: 4px; }
 img { display: block; max-width: 100%; height: auto; }
+img, video, audio, .channel-welcome-art, .contact-portrait, .moment-photo {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
 figure, dl { margin: 0; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; text-wrap: pretty; }
@@ -319,3 +323,12 @@ html[lang="zh-Hant"] .reflection-copy h2 { max-width: 100%; }
   .channel-welcome-art { width: min(210px, 62vw); height: 68px; }
   .channel-welcome-title { font-size: clamp(1.3rem,4.9vw,1.65rem); }
 }
+
+button.moment-photo { width: 100%; padding: 0; border: 0; border-radius: 0; }
+button.moment-photo:enabled { cursor: zoom-in; }
+.moment-viewer { width: min(94vw, 64rem); max-width: 100%; padding: 1rem; border: 0; border-radius: .5rem; color: var(--ink); }
+.moment-viewer::backdrop { background: rgb(32 17 46 / 78%); }
+.moment-viewer form { margin: 0 0 .5rem; text-align: right; }
+.moment-viewer button { min-height: 2.75rem; padding: .3rem .9rem; border: 1px solid var(--line); border-radius: .3rem; background: white; color: var(--plum); cursor: pointer; }
+.moment-viewer img { width: 100%; max-height: 70vh; object-fit: contain; }
+.moment-viewer figcaption { margin-top: .5rem; }

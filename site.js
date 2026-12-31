@@ -3,6 +3,15 @@
 const root = document.documentElement;
 root.classList.add('js');
 
+function suppressMediaMenu(event) {
+  const target = event.target;
+  if (target instanceof Element && (target.closest('img, video, audio, .channel-welcome-art, .contact-portrait, .moment-photo') || target.matches('.home-hero'))) {
+    event.preventDefault();
+  }
+}
+document.addEventListener('contextmenu', suppressMediaMenu);
+document.addEventListener('dragstart', suppressMediaMenu);
+
 const page = document.body.dataset.page;
 const url = new URL(window.location.href);
 const oldSections = {
@@ -131,3 +140,23 @@ languageButton.addEventListener('click', () => {
   }
 });
 window.addEventListener('pageshow', event => { if (event.persisted) setLanguage(loadLanguage()); });
+
+const momentViewer = document.getElementById('moment-viewer');
+if (momentViewer && typeof momentViewer.showModal === 'function') {
+  const fullPhoto = momentViewer.querySelector('img');
+  const caption = momentViewer.querySelector('figcaption');
+  let opener;
+
+  for (const button of document.querySelectorAll('.moment-photo')) {
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      const photo = button.querySelector('img');
+      fullPhoto.alt = photo.alt;
+      fullPhoto.src = photo.currentSrc || photo.src;
+      caption.textContent = button.closest('figure').querySelector('figcaption').textContent;
+      opener = button;
+      momentViewer.showModal();
+    });
+  }
+  momentViewer.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+}

@@ -1,43 +1,56 @@
 'use strict';
 
 const portrait = document.querySelector('.contact-portrait');
-const video = portrait.querySelector('video');
-const playButton = portrait.querySelector('button');
+const animation = portrait.querySelector('.portrait-animation');
+const playButton = portrait.querySelector('.portrait-play');
+const gifLink = document.querySelector('.portrait-download');
+const duration = 4500; // The GIF plays once and ends on the seated portrait.
+let gif;
+let busy = false;
+let observer;
 
-if (video.canPlayType('video/mp4')) {
-  let observer;
-
-  function playPortrait() {
-    observer?.disconnect();
-    video.hidden = false;
-    video.currentTime = 0;
-    video.play().catch(() => {
-      if (video.paused) video.hidden = true;
-    });
+function showPortrait() {
+  animation.hidden = true;
+  if (animation.hasAttribute('src')) {
+    URL.revokeObjectURL(animation.src);
+    animation.removeAttribute('src');
   }
+  portrait.classList.remove('is-playing');
+  busy = false;
+}
 
-  playButton.hidden = false;
-  playButton.addEventListener('click', playPortrait);
-  video.addEventListener('playing', () => portrait.classList.add('is-playing'));
-  video.addEventListener('pause', () => portrait.classList.remove('is-playing'));
-  video.addEventListener('ended', () => {
-    video.hidden = true;
-    portrait.classList.remove('is-playing');
-  });
-  video.addEventListener('error', () => {
-    observer?.disconnect();
-    portrait.classList.remove('is-playing');
-    playButton.hidden = true;
-    video.hidden = true;
-  });
-
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.intersectionRatio >= 0.5)) {
-        observer.disconnect();
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) playPortrait();
-      }
-    }, { threshold: 0.5 });
-    observer.observe(portrait);
+async function playPortrait() {
+  if (busy) return;
+  busy = true;
+  observer?.disconnect();
+  try {
+    if (!gif) {
+      const response = await fetch(gifLink.href);
+      if (!response.ok) throw new Error('GIF unavailable');
+      gif = await response.blob();
+    }
+    // A fresh object URL restarts the native animation without another download.
+    animation.src = URL.createObjectURL(gif);
+    animation.hidden = false;
+  } catch {
+    showPortrait();
   }
+}
+
+animation.addEventListener('load', () => {
+  portrait.classList.add('is-playing');
+  window.setTimeout(showPortrait, duration);
+});
+animation.addEventListener('error', showPortrait);
+playButton.hidden = false;
+playButton.addEventListener('click', playPortrait);
+
+if ('IntersectionObserver' in window) {
+  observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.intersectionRatio >= 0.5)) {
+      observer.disconnect();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) playPortrait();
+    }
+  }, { threshold: 0.5 });
+  observer.observe(portrait);
 }

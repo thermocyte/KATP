@@ -3,7 +3,6 @@
 const portrait = document.querySelector('.contact-portrait');
 const animation = portrait.querySelector('.portrait-animation');
 const playButton = portrait.querySelector('.portrait-play');
-const gifLink = document.querySelector('.portrait-download');
 const duration = 4500; // The GIF plays once and ends on the seated portrait.
 let gif;
 let busy = false;
@@ -25,7 +24,7 @@ async function playPortrait() {
   observer?.disconnect();
   try {
     if (!gif) {
-      const response = await fetch(gifLink.href);
+      const response = await fetch(animation.dataset.src);
       if (!response.ok) throw new Error('GIF unavailable');
       gif = await response.blob();
     }

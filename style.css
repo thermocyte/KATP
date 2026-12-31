@@ -148,6 +148,7 @@ figcaption { margin-top: .4rem; font-size: .9rem; color: var(--muted); }
 .join-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr); padding-block: clamp(2.6rem,6vw,6rem); }
 .join-grid .page-intro { padding: 0; }
 .join-grid .invitation { margin-bottom: 1rem; }
+.contact-portrait { width: min(100%, 19rem); margin: 0 auto 1rem; border-radius: .45rem; }
 .address { padding: clamp(1.4rem,3vw,2.6rem); background: var(--lilac); border-top: 3px solid #ad87a4; }
 .address h2 { margin-bottom: 1.15rem; }
 .address a,.address strong { display: inline-block; }

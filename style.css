@@ -148,7 +148,12 @@ figcaption { margin-top: .4rem; font-size: .9rem; color: var(--muted); }
 .join-grid { grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr); padding-block: clamp(2.6rem,6vw,6rem); }
 .join-grid .page-intro { padding: 0; }
 .join-grid .invitation { margin-bottom: 1rem; }
-.contact-portrait { width: min(100%, 19rem); margin: 0 auto 1rem; border-radius: .45rem; }
+.contact-portrait { position: relative; width: min(100%, 19rem); margin: 0 auto 1rem; }
+.contact-portrait img, .contact-portrait video { display: block; width: 100%; height: auto; border-radius: .45rem; }
+.contact-portrait video, .portrait-play { position: absolute; inset: 0; }
+.portrait-play { width: 100%; padding: 0; border: 0; border-radius: .45rem; background: transparent; cursor: pointer; }
+.portrait-play svg { position: absolute; right: .6rem; bottom: .6rem; box-sizing: content-box; padding: .45rem; border-radius: 50%; color: white; background: rgba(48,26,47,.8); }
+.contact-portrait.is-playing .portrait-play svg { visibility: hidden; }
 .address { padding: clamp(1.4rem,3vw,2.6rem); background: var(--lilac); border-top: 3px solid #ad87a4; }
 .address h2 { margin-bottom: 1.15rem; }
 .address a,.address strong { display: inline-block; }
